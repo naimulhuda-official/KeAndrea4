@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Forces. One Mission.</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #2563eb;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+        
+        section {
+            padding: var(--spacing-lg) 0;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: var(--spacing-md);
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-xl);
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto var(--spacing-md);
+            font-size: 1.25rem;
+        }
+        
+        /* Dual Column Section */
+        .dual-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        
+        .column {
+            padding: var(--spacing-md);
+            border-radius: 0.5rem;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .column h3 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* Why We Exist */
+        .why-we-exist {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        
+        .why-we-exist h2 {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .why-we-exist p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+        }
+        
+        /* Impact Snapshot */
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-md);
+        }
+        
+        .stat {
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        
+        /* Events */
+        .events {
+            background-color: var(--bg-light);
+        }
+        
+        .events h2 {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+        }
+        
+        .event {
+            background-color: var(--white);
+            padding: var(--spacing-md);
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event h3 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .event-date {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Partner With Us */
+        .partner {
+            text-align: center;
+        }
+        
+        .partner h2 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .partner p {
+            max-width: 600px;
+            margin: 0 auto var(--spacing-md);
+        }
+        
+        /* Founder Spotlight */
+        .founder-spotlight {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: var(--spacing-md) 0;
+            text-align: center;
+        }
+        
+        .founder-quote {
+            font-style: italic;
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Donate CTA */
+        .donate {
+            background-color: var(--bg-light);
+            text-align: center;
+            padding: var(--spacing-lg) 0;
+        }
+        
+        .donate h2 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .donate p {
+            max-width: 600px;
+            margin: 0 auto var(--spacing-md);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .impact-stats,
+            .event-list,
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .dual-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: var(--spacing-md);
+            }
+            
+            nav li {
+                margin: 0 0 var(--spacing-sm) 0;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .impact-stats,
+            .event-list,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: var(--spacing-md) 0;
+            }
+            
+            .hero {
+                padding-top: var(--spacing-lg);
+                padding-bottom: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Organization</div>
+            <button class="mobile-menu-btn">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Foundation</a></li>
+                    <li><a href="#">Intelligence</a></li>
+                    <li><a href="#">Impact</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Two Forces. One Mission.</h1>
+            <p>Shaping a future where knowledge, action and community work together.</p>
+            <a href="#" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Dual Column Section -->
+    <section class="dual-column-section">
+        <div class="container">
+            <div class="dual-column">
+                <div class="column">
+                    <h3>Foundation</h3>
+                    <p>We support communities with resources, guidance and long-term development initiatives.</p>
+                </div>
+                <div class="column">
+                    <h3>Intelligence</h3>
+                    <p>We gather insights, research, and data to drive smarter decisions for greater impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why We Exist -->
+    <section class="why-we-exist">
+        <div class="container">
+            <h2>Why We Exist</h2>
+            <p>We exist to create meaningful change through collaboration, transparency and purpose-driven action. Our mission is to empower people with tools, opportunities and knowledge that uplift lives.</p>
+        </div>
+    </section>
+
+    <!-- Impact Snapshot -->
+    <section class="impact">
+        <div class="container">
+            <h2>Impact Snapshot</h2>
+            <div class="impact-stats">
+                <div class="stat">
+                    <div class="stat-number">1200+</div>
+                    <div class="stat-label">lives supported</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">community projects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">partner organizations</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">countries reached</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Coming Soon -->
+    <section class="events">
+        <div class="container">
+            <h2>Events Coming Soon</h2>
+            <div class="event-list">
+                <div class="event">
+                    <h3>Community Development Workshop</h3>
+                    <div class="event-date">March 2025</div>
+                </div>
+                <div class="event">
+                    <h3>Leadership for Youth Bootcamp</h3>
+                    <div class="event-date">April 2025</div>
+                </div>
+                <div class="event">
+                    <h3>Partner Strategy Summit</h3>
+                    <div class="event-date">May 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner With Us -->
+    <section class="partner">
+        <div class="container">
+            <h2>Partner With Us</h2>
+            <p>Join hands with a mission-driven network. Together, we scale impact, build stronger communities, and open doors for sustainable growth.</p>
+            <a href="#" class="btn">Become a Partner</a>
+        </div>
+    </section>
+
+    <!-- Founder Spotlight -->
+    <section class="founder-spotlight">
+        <div class="container">
+            <div class="founder-quote">
+                "Change begins with the courage to take the first step."
+                <br>
+                — Founder, [Name Placeholder]
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate CTA -->
+    <section class="donate">
+        <div class="container">
+            <h2>Support Our Mission</h2>
+            <p>Your contribution fuels education, empowerment, and long-term impact.</p>
+            <a href="#" class="btn">Donate Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Organization</h3>
+                    <p>Creating meaningful change through collaboration, transparency and purpose-driven action.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Foundation</a></li>
+                        <li><a href="#">Intelligence</a></li>
+                        <li><a href="#">Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Organization Name. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
